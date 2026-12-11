@@ -1,0 +1,118 @@
+uewasm-files 2 16777216
+239536	134308317090000000	1	/game/baselib.dll
+4725304	134308317080000000	1	/game/D3D12/D3D12Core.dll
+94224384	134308317090000000	1	/game/GameAssembly.dll
+2413216	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 1 - Dice Dance.mp3
+2314336	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 10 - Clash of Dice .mp3
+1422016	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 11 - Battle Momentum.mp3
+1565056	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 12 - Rising Danger .mp3
+1545856	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 13 - Supreme Evil .mp3
+2405056	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 14 - Hurricane of Dice.mp3
+2363296	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 15 - Magic Rush .mp3
+1592896	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 2 - Into the Unknown .mp3
+2154496	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 3 - Dice and Tricks.mp3
+2245216	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 4 - Map Wandering.mp3
+2389696	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 5 - Demon`s Waltz.mp3
+2232256	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 6 - Final Confrontation.mp3
+1317376	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 7 - One More Try.mp3
+2377216	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 8 - Speed Rush .mp3
+1765216	132251185200000000	0	/game/Rune Dice OST/mp3/Rune Dice Music - 9 - Before the Journey .mp3
+34722778	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 1 - Dice Dance.wav
+33299492	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 10 - Clash of Dice .wav
+20430114	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 11 - Battle Momentum.wav
+22495664	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 12 - Rising Danger .wav
+22216610	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 13 - Supreme Evil .wav
+34607128	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 14 - Hurricane of Dice.wav
+34001332	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 15 - Magic Rush .wav
+22894556	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 2 - Into the Unknown .wav
+30991642	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 3 - Dice and Tricks.wav
+32298874	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 4 - Map Wandering.wav
+34380968	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 5 - Demon`s Waltz.wav
+32115640	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 6 - Final Confrontation.wav
+18919204	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 7 - One More Try.wav
+34200856	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 8 - Speed Rush .wav
+25378746	132251185200000000	0	/game/Rune Dice OST/Wav/Rune Dice Music - 9 - Before the Journey .wav
+667648	134308317090000000	1	/game/Rune Dice.exe
+28	132251185200000000	2	/game/Rune Dice_Data/app.info	1c
+167	134414692390000000	2	/game/Rune Dice_Data/boot.config	79
+2896100	134308317090000000	2	/game/Rune Dice_Data/globalgamemanagers	458d5,35d13,29282
+1354872	134308317090000000	2	/game/Rune Dice_Data/globalgamemanagers.assets	39b5c,15930
+5393936	132251185200000000	2	/game/Rune Dice_Data/globalgamemanagers.assets.resS	7887b,6ad25,78ff,885e,5321c,de17
+17349192	134308317090000000	2	/game/Rune Dice_Data/il2cpp_data/Metadata/global-metadata.dat	4de12,450ac,42000,4b4d8,43d72,3fdfb,43488,47ba4,56ccd,53885,53471,6fd56,2e39c,3f059,420f7,1e045,3e4a1
+17	132251185200000000	2	/game/Rune Dice_Data/il2cpp_data/Resources/Coffee.UIEffect.R.dll-resources.dat	c
+337563	132251185200000000	2	/game/Rune Dice_Data/il2cpp_data/Resources/mscorlib.dll-resources.dat	1ec7c
+900	132251185200000000	2	/game/Rune Dice_Data/il2cpp_data/Resources/Newtonsoft.Json.dll-resources.dat	141
+93718	132251185200000000	2	/game/Rune Dice_Data/il2cpp_data/Resources/System.Data.dll-resources.dat	1f15
+25453	132251185200000000	2	/game/Rune Dice_Data/il2cpp_data/Resources/System.Drawing.dll-resources.dat	25f4
+9328	134308317090000000	2	/game/Rune Dice_Data/level0	b00
+336256	134308317090000000	2	/game/Rune Dice_Data/level1	b75a
+653168	134308317090000000	2	/game/Rune Dice_Data/level2	f432
+495632	134308317090000000	2	/game/Rune Dice_Data/level3	10f32
+893888	134308317090000000	2	/game/Rune Dice_Data/level4	1c258
+238864	134308317090000000	2	/game/Rune Dice_Data/level5	77a4
+2702336	134308317090000000	1	/game/Rune Dice_Data/Plugins/ARM64/fmodstudio.dll
+243	134308317090000000	2	/game/Rune Dice_Data/Plugins/Steamworks.NET.txt	99
+3252224	134308317090000000	1	/game/Rune Dice_Data/Plugins/x86_64/fmodstudio.dll
+153820	132251437200000000	2	/game/Rune Dice_Data/Plugins/x86_64/icons.zip	258dc
+446976	134308317090000000	1	/game/Rune Dice_Data/Plugins/x86_64/lib_burst_generated.dll
+816640	134308317090000000	1	/game/Rune Dice_Data/Plugins/x86_64/resonanceaudio.dll
+2104832	132251437200000000	1	/game/Rune Dice_Data/Plugins/x86_64/steam_api64.dll
+46860	134308317410000000	2	/game/Rune Dice_Data/Plugins/x86_64/tenoke.ini	3883
+5923140	132251185200000000	2	/game/Rune Dice_Data/Resources/unity default resources	178b9,11dea,2127f,46815,2a020,314fd
+394344	132251185200000000	2	/game/Rune Dice_Data/Resources/unity_builtin_extra	15091
+83684568	134308317090000000	2	/game/Rune Dice_Data/resources.assets	3156c,42420,516f2,54381,50bba,2b2a1,1cb1f,1712a,19385,3f290,27b51,409,409,14bcd,20465,19de9,162a9,2e6e8,2edd1,3f527,4a6ea,32e0b,54c41,51c85,52106,49476,4b3a6,47d3a,44dfc,46155,52952,51d54,5050f,4957c,368ad,2e5ba,2a4b7,2497d,2035c,541be,a88b6,a4931,a1f7f,9f5b4,93348,9e4a9,7a24c,a3047,98ede,7103b,573d5,78a51,7a614,96ea4,9d67b,98b36,9126e,97ab7,7c1e8,9fc97,9d979,a050d,a68f0,a34ca,a0008,9df9e,9680a,914f2,63d28,319e7,1cb28,19119,63f1,517b,5a05,a3fd,253ed,21e54,72d0,5d31
+95654800	134308317090000000	2	/game/Rune Dice_Data/resources.assets.resS	10170,e144,a157,efd8,10d74,eb42,10baf,ff89,1241e,e5e3,d998,cd8c,b36e,914a,b3a3,f080,d858,10b47,b0dc,115bd,ec88,1b145,77d6,e591,28714,99cb,e06b,10893,f9b8,188a1,bb28,da60,76d3,122cb,10736,17cd0,be40,9572,b5bd,a010,fadf,da37,bae9,f51a,c2f5,1414c,bae3,df34,131c2,da2c,eb58,29bb9,14b74,96b9,5cbd,5df0,ab74,e59f,d3df,f68c,c807,8389,104cb,f2ea,c003,9ffb,e0d2,f2c6,cd1e,ce1a,8a1b,8ce0,ea3d,bb28,1947a,97ed,c630,d0b7,ca04,d004,d1cb,eaa6,139af,4e13f,f02a,ab1c,6642,ac19,c79d,771e,558c,339d
+3711	134308317090000000	2	/game/Rune Dice_Data/RuntimeInitializeOnLoads.json	2f5
+5265	134308317090000000	2	/game/Rune Dice_Data/ScriptingAssemblies.json	4b0
+57552	134308317090000000	2	/game/Rune Dice_Data/sharedassets0.assets	3656
+1299136	132251185200000000	2	/game/Rune Dice_Data/sharedassets0.assets.resS	a83c,232c
+258180	134308317090000000	2	/game/Rune Dice_Data/sharedassets1.assets	a688
+55382784	132251185200000000	2	/game/Rune Dice_Data/sharedassets1.assets.resS	15b9a,13a35,1611a,11847,15223,1507e,1554f,15c0a,14907,11875,7b08,133b5,15786,3d9c,3a15,3e09,4004,3aeb,47b2,163c7,11129,93e5,78eb,1487c,153ef,14902,14f92,15493,11439,14e96,1632d,11377,10d29,a00e,1585e,1458b,15110,14ab8,1510c,10ccf,11a5d,18335,15017,15eaa,12097,3d2d,2ed5,4a3,387e,13481,14f64,16147,10c0b
+442208	134308317090000000	2	/game/Rune Dice_Data/sharedassets2.assets	11509
+8506208	134308317090000000	2	/game/Rune Dice_Data/sharedassets2.assets.resS	a9e1,bdf9,e821,15dcb,1620f,e4b6,f2ff,d3d6,1fd8
+814220	134308317090000000	2	/game/Rune Dice_Data/sharedassets3.assets	21934
+9921760	134308317090000000	2	/game/Rune Dice_Data/sharedassets3.assets.resS	35a9,16a96,5cd1,2749,414c,2ebb,1534b,323e5,126e8,9607
+253848	134308317090000000	2	/game/Rune Dice_Data/sharedassets4.assets	9387
+40337728	134308317090000000	2	/game/Rune Dice_Data/sharedassets4.assets.resS	4287d,387b,4284,5e7f,6a53,454a,39b8,35bc,5947,7230,6234,69c1,4a2c,254f,2650,f466,6f87,5b93,3e25,4619,3ad1,524f,5017,abd,d4b,6b26,7c1b,46ab,53a5,3185,6644,3b51,7e4b,443f,82dd,5b8a,ac72,523c,16c9
+28860	134308317090000000	2	/game/Rune Dice_Data/sharedassets5.assets	150c
+3570416	132251185200000000	2	/game/Rune Dice_Data/sharedassets5.assets.resS	3ec2,13984,529b,401d
+4505	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/AddressablesLink/link.xml	294
+53904	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/catalog.bin	50b4
+32	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/catalog.hash	20
+864	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/settings.json	1c1
+25284	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_all_0b9f08d24f95f5d7f45badfe731b7668.bundle	4a90
+1835	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/f114973602d2bc650b1f04b0a2e0a119_monoscripts_926fd2dcbc0312ebfbf44d7e7379c4f4.bundle	5cf
+2303	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-chinese(simplified)(zh-hans)_assets_all.bundle	749
+2289	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-chinese(traditional)(zh-tw)_assets_all.bundle	747
+2279	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-english(en)_assets_all.bundle	738
+2288	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-french(fr)_assets_all.bundle	743
+2288	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-german(de)_assets_all.bundle	744
+2280	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-japanese(ja)_assets_all.bundle	73e
+2294	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-korean(ko)_assets_all.bundle	740
+2310	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-portuguese(brazil)(pt-br)_assets_all.bundle	74d
+2305	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-russian(ru)_assets_all.bundle	74c
+2286	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-spanish(es)_assets_all.bundle	742
+2286	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-asset-tables-ukrainian(uk)_assets_all.bundle	746
+9273551	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-chinese(simplified)(zh-hans)_assets_all.bundle	e9a29,dd9b6,ed7d7,edd7f,ee70c,edb8e,ee28b,ec6a4,bedc3
+6680032	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-chinese(traditional)(zh-tw)_assets_all.bundle	e262e,edee1,edb36,ecdab,ebb82,e661c,538ef
+67787	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle	ce03
+6341797	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-japanese(ja)_assets_all.bundle	dda8b,ee814,edc77,e964a,eacfe,ec71a,a580
+5217748	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-korean(ko)_assets_all.bundle	e0e26,ede57,ec81a,e65fa,d6661
+932469	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-shared_assets_all.bundle	b8fe0
+2992	132251185200000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-locales_assets_all.bundle	979
+25626	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-chinese(simplified)(zh-hans)_assets_all.bundle	5c90
+25527	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-chinese(traditional)(zh-tw)_assets_all.bundle	5c4c
+25563	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle	5ad3
+26846	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-french(fr)_assets_all.bundle	5fd4
+27674	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-german(de)_assets_all.bundle	62c6
+27265	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-japanese(ja)_assets_all.bundle	6303
+26031	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-korean(ko)_assets_all.bundle	5dc7
+26740	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-portuguese(brazil)(pt-br)_assets_all.bundle	5f3c
+29525	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-russian(ru)_assets_all.bundle	6a15
+26848	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-spanish(es)_assets_all.bundle	5fcc
+29201	134308317090000000	2	/game/Rune Dice_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-ukrainian(uk)_assets_all.bundle	6934
+20127392	132251185200000000	0	/game/Rune Dice_Data/StreamingAssets/Master.bank
+9018	132251185200000000	0	/game/Rune Dice_Data/StreamingAssets/Master.strings.bank
+1621936	134308317090000000	1	/game/UnityCrashHandler64.exe
+36195240	134308317090000000	1	/game/UnityPlayer.dll
+140705792	134413451550000000	2	/image.bin	2ccdb,64091,594eb,77e54,813e0,86c43,832f4,76ad2,69747,785e1,7afe8,7c054,7d6bf,6b835,8241f,76a74,64042,857e7,81ad0,7e791,6add5,48e65,7b1a3,741f0,79b71,825a2,79f5c,7b030,6765e,31467,3f96e,5a01e,70f92,3c870,409,78c5b,5def5,3fe6c,3bad6,366e6,3a4d2,43de0,6608a,7db48,75681,575ac,435ac,493ca,53549,46bc9,3c905,3aa4f,3ba0b,42e84,48191,4210f,45691,3ccac,45800,446a3,444fe,3b300,3fddd,41134,3872a,33105,3c6c9,436d4,445fd,34633,38cdb,428c0,37bc9,4331b,3d6aa,43da1,4f0c2,65e6b,78a49,7a392,7590c,5be07,7640c,74288,726c0,7bfec,6d80d,65dbb,713e3,55841,68332,7e2ad,7d93d,79fb5,6f86b,71588,6f239,78b24,7672b,37659,1f215,329b7,2f4f3,30b0a,33cde,33966,22fa1,3e869,5565e,563b3,56703,5dd4b,3721d,38986,542ff,4ec33,6fc3a,4b87c,42082,2e5d3,3977b,1e9ac,409,409,5ab9e,74faa,78220,4d58b,54c6,324e3,76087,76f0b,43c6c,73a00,11406
