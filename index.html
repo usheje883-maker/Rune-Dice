@@ -136,9 +136,28 @@ ${fps ? (1000 / fps).toFixed(1) : "0"} ms`;
 <script>
   const status = document.getElementById("status");
   const parts = ["game.wasm.0", "game.wasm.1", "game.wasm.2", "game.wasm.3", "game.wasm.4", "game.wasm.5", "game.wasm.6", "game.wasm.7", "game.wasm.8", "game.wasm.9", "game.wasm.10", "game.wasm.11", "game.wasm.12", "game.wasm.13", "game.wasm.14", "game.wasm.15", "game.wasm.16", "game.wasm.17", "game.wasm.18", "game.wasm.19", "game.wasm.20", "game.wasm.21", "game.wasm.22", "game.wasm.23", "game.wasm.24", "game.wasm.25", "game.wasm.26", "game.wasm.27", "game.wasm.28", "game.wasm.29", "game.wasm.30", "game.wasm.31", "game.wasm.32", "game.wasm.33", "game.wasm.34"];
+  // the game draws at 960x540 on low-power machines (Chromebooks, phones, small laptops): about half the pixels,
+  // and the page stretches the picture to the window. A slow game steps down further by itself (see below).
+  // ?res=WxH picks a fixed size by hand (for example ?res=1280x720) and turns the automatic step-down off
+  const resQuery = new URLSearchParams(location.search).get("res");
+  const screenSize = (() => {
+    const m = /^(\d+)x(\d+)$/.exec(resQuery || "");
+    if (m) return [ Math.max(320, +m[1]), Math.max(180, +m[2]) ];
+    let auto = null;
+    try { auto = sessionStorage.getItem("uewAutoRes"); } catch (e) {}
+    const a = /^(\d+)x(\d+)$/.exec(auto || "");
+    if (a) return [ +a[1], +a[2] ];
+    const ua = navigator.userAgent || "";
+    const low = /CrOS|Android|iPhone|iPad|Mobile/.test(ua) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+    return low ? [ 960, 540 ] : [ 1280, 720 ];
+  })();
+  const screenW = screenSize[0], screenH = screenSize[1];
+  const gameCanvas = document.getElementById("canvas");
+  gameCanvas.width = screenW;
+  gameCanvas.height = screenH;
   var Module = {
     canvas: document.getElementById("canvas"),
-    arguments: ["--image", "/image.bin", "--root", "/game", "--save", "/save/RuneDice", "--exe", "Rune Dice.exe", "-force-d3d11", "-screen-fullscreen", "0", "-window-mode", "windowed", "-screen-width", "1280", "-screen-height", "720", "-logFile", "-", "-force-gfx-direct", "-job-worker-count", "0"].concat(new URLSearchParams(location.search).getAll("arg")),
+    arguments: ["--image", "/image.bin", "--root", "/game", "--save", "/save/RuneDice", "--exe", "Rune Dice.exe", "-force-d3d11", "-screen-fullscreen", "0", "-window-mode", "windowed", "-screen-width", String(screenW), "-screen-height", String(screenH), "-logFile", "-", "-force-gfx-direct", "-job-worker-count", "0"].concat(new URLSearchParams(location.search).getAll("arg")),
     uewSave: "/save/RuneDice",
     uewSeed: {},
     uewTiers: {},
@@ -152,6 +171,28 @@ ${fps ? (1000 / fps).toFixed(1) : "0"} ms`;
     setStatus: t => { if (t) status.textContent = t; },
     onRuntimeInitialized: () => { status.textContent = ""; },
   };
+  // slow machine: when the game stays under 20 fps for 5 s after its first 10 s, restart once at three quarters of the
+  // size (down to 640x360) and keep that size for this tab. New shaders compiling and a lost device are not "slow".
+  // ?res=WxH turns this off
+  if (!resQuery) {
+    let start = 0, t0 = 0, n0 = 0, bad = 0;
+    setInterval(() => {
+      const n = (window.Module && Module.uewPresents) || 0, now = performance.now();
+      if (!n) return;
+      if (!start) { start = t0 = now; n0 = n; return; }
+      if (now - start < 1e4 || now - t0 < 5e3) return;
+      const fps = (n - n0) * 1000 / (now - t0);
+      const g = window.Module && Module.uewg;
+      n0 = n; t0 = now;
+      if (fps >= 20 || (g && (g.pendingPipes || g.lost))) { bad = 0; return; }
+      if (++bad < 2 || screenW <= 640) return;
+      const w = Math.max(640, Math.round(screenW * 0.75 / 2) * 2), h = Math.round(w * screenH / screenW / 2) * 2;
+      try { sessionStorage.setItem("uewAutoRes", `${w}x${h}`); } catch (e) {}
+      const s = document.getElementById("status");
+      if (s) s.textContent = `Low frame rate (${fps.toFixed(0)} fps): restarting at ${w}×${h}…`;
+      setTimeout(() => location.reload(), 1500);
+    }, 1e3);
+  }
   if (parts.length) {
     // the parts download together and are fed in order to a streaming compile, which runs while they arrive
     Module.instantiateWasm = (imports, done) => {
