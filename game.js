@@ -290,6 +290,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
         F.pending.delete(k);
         F.failed.add(k);
         Module.uewWake();
+        if (window.uewAlertError) window.uewAlertError("Game file download failed", e);
         throw e;
       });
       F.pending.set(k, p);
@@ -364,6 +365,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
           F.pending.delete(k);
           F.failed.add(k);
           Module.uewWake();
+          if (window.uewAlertError) window.uewAlertError("Game file download failed", e);
           throw e;
         });
         pr.catch(() => {});
@@ -6700,6 +6702,7 @@ var _uew_js_frame_request = function(seq) {
       if (!dumped && n > 600 && now - since > 8e3 && Module._uew_threads) {
         dumped = true;
         console.log("[watchdog] no frame for 8 s; threads:");
+        if (window.uewAlertError) window.uewAlertError("Game stalled", "No frame for 8 seconds. The game may be frozen.");
         Module._uew_threads();
       }
     }, 1e3);
@@ -7941,6 +7944,7 @@ async function _uewg_init(canvasW, canvasH, ringPtr, ringSize) {
     if (info.reason === "destroyed") return;
     g.lost = info;
     console.log(`[webgpu] DEVICE LOST (${info.reason}): ${info.message}. The picture stays black until the page is reloaded; ` + "see docs/RENDERING.md, 'Black after it was working'.");
+    if (window.uewAlertError) window.uewAlertError("Graphics device lost", `${info.reason}: ${info.message}. Reload the page to continue.`);
     const s = typeof document !== "undefined" && document.getElementById("status");
     if (s) {
       s.textContent = "The graphics device was lost (GPU reset or driver crash). Reload the page to continue.";
@@ -7958,6 +7962,7 @@ async function _uewg_init(canvasW, canvasH, ringPtr, ringSize) {
   device.lost.then(info => {
     g.lost = true;
     console.log(`[webgpu] device lost (${info.reason}): ${info.message}`);
+    if (window.uewAlertError) window.uewAlertError("Graphics device lost", `${info.reason}: ${info.message}. Reload the page to continue.`);
     const st = typeof document !== "undefined" && document.getElementById("status");
     let last = 0;
     try {

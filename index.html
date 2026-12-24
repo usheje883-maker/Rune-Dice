@@ -25,12 +25,63 @@
                    background: linear-gradient(90deg, #27272a 0%, #a1a1aa 50%, #27272a 100%); background-size: 200% 100%;
                    animation: uwbar 1.4s linear infinite; }
   @keyframes uwbar { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  #errbox { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 20; width: min(760px, calc(100% - 28px));
+            background: #1a0b0b; color: #fecaca; border: 1px solid #b91c1c; border-radius: 10px; box-shadow: 0 10px 30px #000b;
+            font: 13px/1.45 "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  #errbox[hidden] { display: none; }
+  #errbox .hd { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #2a0f0f; border-bottom: 1px solid #7f1d1d; }
+  #errbox .hd b { color: #fca5a5; font-weight: 600; letter-spacing: .3px; }
+  #errbox .hd #errbox-n { color: #f87171; font: 12px ui-monospace, Consolas, monospace; }
+  #errbox .hd button { margin-left: auto; padding: 3px 10px; background: #3a1414; color: #fecaca; border: 1px solid #7f1d1d;
+                       border-radius: 5px; font: 12px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  #errbox .hd button:hover { background: #4c1919; }
+  #errbox pre { margin: 0; padding: 10px 12px; max-height: 40vh; overflow: auto; white-space: pre-wrap; word-break: break-word;
+                font: 12px/1.45 ui-monospace, Consolas, monospace; color: #fecaca; }
   #fps { position: fixed; left: 10px; top: 8px; pointer-events: none; display: none; padding: 5px 9px; border-radius: 6px;
          background: #000000b3; border: 1px solid #ffffff14; color: #f4f4f5; white-space: pre; text-align: right;
          font: 500 12px/1.35 "Cascadia Mono", "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
+<div id="errbox" hidden><div class="hd"><b>Error</b><span id="errbox-n"></span><button id="errbox-x" type="button">Dismiss</button></div><pre id="errbox-msg"></pre></div>
+<script>
+  // error alert: any script error, failed download or runtime error shows in the red box until dismissed
+  (() => {
+    const box = document.getElementById("errbox");
+    const msgEl = document.getElementById("errbox-msg");
+    const nEl = document.getElementById("errbox-n");
+    const seen = new Map();
+    const fmt = v => {
+      if (v instanceof Error) return v.stack || v.message;
+      if (typeof v === "string") return v;
+      try { return typeof v === "object" && v !== null ? JSON.stringify(v) : String(v); } catch (e) { return String(v); }
+    };
+    const show = text => {
+      text = String(text).trim();
+      if (!text) return;
+      seen.set(text, (seen.get(text) || 0) + 1);
+      let total = 0;
+      for (const n of seen.values()) total += n;
+      nEl.textContent = total > 1 ? `(${total} times)` : "";
+      msgEl.textContent = text + (seen.get(text) > 1 ? `\n(repeated ${seen.get(text)} times)` : "");
+      box.hidden = false;
+    };
+    window.uewAlertError = (label, detail) => show((label ? label + ": " : "") + (detail != null ? fmt(detail) : ""));
+    document.getElementById("errbox-x").onclick = () => { box.hidden = true; };
+    // uncaught script errors, and files that fail to load (images, scripts, data)
+    addEventListener("error", e => {
+      if (e.target && e.target !== window && (e.target.src || e.target.href)) {
+        show(`Failed to load ${e.target.tagName === "IMG" ? "image" : "file"}: ${e.target.currentSrc || e.target.src || e.target.href}`);
+      } else {
+        show("Script error: " + (e.message || "unknown") + (e.filename ? ` (${e.filename}:${e.lineno}:${e.colno})` : ""));
+      }
+    }, true);
+    addEventListener("unhandledrejection", e => show("Unhandled error: " + fmt(e.reason)));
+    // every console error (the game runtime logs its errors there too)
+    const ce = console.error.bind(console);
+    console.error = (...a) => { show(a.map(fmt).join(" ")); ce(...a); };
+  })();
+</script>
 <canvas id="canvas" width="1280" height="720" tabindex="0"></canvas>
 <div id="splash"><img src="splash.png" alt="" onerror="this.parentNode.remove()"></div>
 <div id="status">Loading…</div>
@@ -97,7 +148,7 @@ ${fps ? (1000 / fps).toFixed(1) : "0"} ms`;
     uewCacheMB: 320,
     uewGpuMB: 1536,
     print: t => console.log(t),
-    printErr: t => console.log(t),
+    printErr: t => console.error(t),
     setStatus: t => { if (t) status.textContent = t; },
     onRuntimeInitialized: () => { status.textContent = ""; },
   };
@@ -126,7 +177,7 @@ ${fps ? (1000 / fps).toFixed(1) : "0"} ms`;
       });
       WebAssembly.instantiateStreaming(new Response(body, { headers: { "Content-Type": "application/wasm" } }), imports)
         .then(r => done(r.instance, r.module))
-        .catch(e => { status.textContent = "Failed to load: " + e.message; });
+        .catch(e => { status.textContent = "Failed to load: " + e.message; window.uewAlertError("Failed to load the game", e.message); });
       return {};
     };
   }
