@@ -41,7 +41,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
   const F = Module.uewFiles = {
     base: Module.uewDataUrl || "data/",
     part: 16 << 20,
-    cacheMax: (Module.uewCacheMB || 640) << 20,
+    cacheMax: (Module.uewCacheMB || 128) << 20,
     files: [],
     byPath: new Map,
     dirs: new Map,
@@ -847,7 +847,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
   });
   const keep = args => {
     lines.push(`${(performance.now() / 1e3).toFixed(1)} ${Array.from(args).map(a => typeof a === "string" ? a : String(a)).join(" ")}`);
-    if (lines.length > 2e5) lines.splice(0, 5e4);
+    if (lines.length > 2e4) lines.splice(0, 5e3);
   };
   // ?logpost=1: every line also goes to the local server (unitywasm serve writes session.log), queued by the browser at
   // once, so it arrives even when the page stops responding afterwards
@@ -5044,8 +5044,8 @@ function _emscripten_resize_heap(requestedSize) {
   for (var cutDown = 1; cutDown <= 4; cutDown *= 2) {
     var overGrownHeapSize = oldSize * (1 + .2 / cutDown);
     // ensure geometric growth
-    // but limit overreserving (default to capping at +96MB overgrowth at most)
-    overGrownHeapSize = Math.min(overGrownHeapSize, requestedSize + 100663296);
+    // but limit overreserving (capped at +16 MB overgrowth at most)
+    overGrownHeapSize = Math.min(overGrownHeapSize, requestedSize + 16777216);
     var newSize = Math.min(maxHeapSize, alignMemory(Math.max(requestedSize, overGrownHeapSize), 65536));
     var replacement = growMemory(newSize);
     if (replacement) {
